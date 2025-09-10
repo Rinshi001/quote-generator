@@ -1,28 +1,45 @@
 import tkinter as tk
 import requests
+import random
 
 url = "https://api.api-ninjas.com/v1/quotes"
 headers = {"X-Api-Key": "q1Q7b4QoOPg/PJ6Z98m3+g==60JMmwtMhBo06s5A"}
 
-def get_quote():
-    qoute_label.config(text="Fetching...")
-    auther_label.config(text="")
-    try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        quote_text = data[0]["quote"]
-        author = data[0]["author"]
-        qoute_label.config(text=quote_text)
-        auther_label.config(text=" - " + author)
-    except Exception as e:
-        qoute_label.config(text="Failed to fetch quote!")
-        auther_label.config(text=str(e))
+
+
 
 root = tk.Tk()
 root.title("✨🥀 Quote Generator 🍂💫")
 root.geometry("500x300")
 root.configure(bg="light blue")
+
+
+
+def get_quote():
+    qoute_label.config(text="Fetching...")
+    auther_label.config(text="")
+    try:
+        # get the latest dropdown value
+        
+        response = requests.get(url, headers=headers, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+        quote_text = data[0]["quote"]
+        author = data[0]["author"]
+        bg_colors = ["#FFEBEE", "#E3F2FD", "#E8F5E9", "#FFF3E0", "#F3E5F5","red","yellow"]
+        col=random.choice(bg_colors)
+        qoute_label.config(text=quote_text)
+        qoute_label.config(bg=col)
+        auther_label.config(text=" - " + author)
+        auther_label.config(bg=col)
+    except Exception as e:
+        qoute_label.config(text="Failed to fetch quote!")
+        auther_label.config(text=str(e))
+
+
+
+
+
 
 qoute_label = tk.Label(root, text="Click 'New Quote' to get inspired!", relief="groove",
                        justify="center", font=("Helvetica", 14, "bold"),
